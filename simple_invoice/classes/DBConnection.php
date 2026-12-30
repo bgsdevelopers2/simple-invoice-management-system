@@ -2,6 +2,9 @@
 if(!defined('CF_ACCOUNT_ID')){
     require_once(__DIR__ . '/../initialize.php');
 }
+if(!defined('MYSQLI_ASSOC')) define('MYSQLI_ASSOC', 1);
+if(!defined('MYSQLI_NUM')) define('MYSQLI_NUM', 2);
+if(!defined('MYSQLI_BOTH')) define('MYSQLI_BOTH', 3);
 
 class D1Result {
     private $rows = [];
