@@ -33,11 +33,23 @@ $(document).ready(function(){
 			data:$(this).serialize(),
 			error:err=>{
 				console.log(err)
-
+				var _frm = $('#login-frm')
+				var _msg = "<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> Request failed (" + (err.status || 'network error') + "). Check console.</div>"
+				_frm.prepend(_msg)
+				end_loader()
 			},
 			success:function(resp){
 				if(resp){
-					resp = JSON.parse(resp)
+					try {
+						resp = JSON.parse(resp)
+					} catch(e) {
+						console.error('Invalid JSON from Login.php:', resp)
+						var _frm = $('#login-frm')
+						var _msg = "<div class='alert alert-danger text-white err_msg'><i class='fa fa-exclamation-triangle'></i> Server error. Check console.</div>"
+						_frm.prepend(_msg)
+						end_loader()
+						return
+					}
 					if(resp.status == 'success'){
 						location.replace(_base_url_+'admin');
 					}else if(resp.status == 'incorrect'){
@@ -47,7 +59,9 @@ $(document).ready(function(){
 						_frm.find('input').addClass('is-invalid')
 						$('[name="username"]').focus()
 					}
-						end_loader()
+					end_loader()
+				} else {
+					end_loader()
 				}
 			}
 		})
